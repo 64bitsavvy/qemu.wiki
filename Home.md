@@ -1,11 +1,55 @@
 ### Step 1) install.sh - install all these packages. You can cut and paste the whole command.
 
-### Step 2) Clone the following
-_git clone https://git.qemu-project.org/qemu.git_ \
-_git clone https://github.com/axboe/liburing.git_ \
-_git clone https://github.com/MattGorko/libu2f-emu.git_ \
-_git clone https://github.com/libbpf/libbpf.git_ \
-_git clone https://github.com/capstone-engine/capstone.git_
+### Step 2) Clone and compile the following
+## liburing
+cd ${HOME}/code
+git clone https://github.com/axboe/liburing.git
+cd ${HOME}/code/liburing/
+./configure
+sudo make install
+
+
+# libu2f-emu
+cd ${HOME}/code
+git clone https://github.com/MattGorko/libu2f-emu.git
+cd ${HOME}/code/libu2f-emu
+mkdir build && cd build
+cmake ..
+make
+sudo make install
+
+
+# This might not solve the bpf dependency — need to check
+# libbpf
+cd ${HOME}/code
+git clone https://github.com/libbpf/libbpf.git
+cd ${HOME}/code/libbpf/src
+make
+sudo make install
+
+# capstone
+cd ${HOME}/code
+git clone https://github.com/capstone-engine/capstone.git
+cd ${HOME}/code/capstone
+./make.sh
+./make.sh nix32
+sudo ./make.sh install
+
+# sphinx template
+pip install sphinx-rtd-theme
+
+# USE THIS????
+##########
+# Netmap
+# https://www.sunnyvalley.io/docs/guides/netmap-installation-on-linux
+#
+apt-get install -y linux-headers-$(uname -r)
+cd ${HOME}/code
+git clone https://github.com/luigirizzo/netmap.git
+cd netmap
+cd LINUX
+./configure
+
   
 ### Step 3) Configure the build
 _./configure --enable-docs --enable-kvm --enable-libpmem --enable-debug --extra-cflags="-g3" --extra-ldflags="-g3" --disable-strip --disable-pie_
